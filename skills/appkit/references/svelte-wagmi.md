@@ -71,7 +71,7 @@ Note: Import from `@reown/appkit` (not `/react` or `/vue`). The `if (browser)` g
 
 ```bash
 # .env
-VITE_PROJECT_ID=your_project_id_here
+VITE_PROJECT_ID=b56e18d47c72ab683b10814fe9495694 # localhost testing only
 ```
 
 ## Triggering the Modal

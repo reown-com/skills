@@ -31,7 +31,7 @@ import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum, base } from '@reown/appkit/networks'
 import type { AppKitNetwork } from '@reown/appkit/networks'
 
-export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID || 'YOUR_PROJECT_ID'
+export const projectId = process.env.NEXT_PUBLIC_PROJECT_ID || 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 
 export const networks: [AppKitNetwork, ...AppKitNetwork[]] = [
   mainnet, arbitrum, base
@@ -168,7 +168,7 @@ export default function Home() {
 
 ```bash
 # .env.local
-NEXT_PUBLIC_PROJECT_ID=your_project_id_here
+NEXT_PUBLIC_PROJECT_ID=b56e18d47c72ab683b10814fe9495694 # localhost testing only
 ```
 
 ## Smart Contract Interaction

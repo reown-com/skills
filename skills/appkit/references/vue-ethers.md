@@ -17,7 +17,7 @@ import { createAppKit } from '@reown/appkit/vue'
 import { EthersAdapter } from '@reown/appkit-adapter-ethers'
 import { mainnet, arbitrum, base } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 
 createAppKit({
   adapters: [new EthersAdapter()],

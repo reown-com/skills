@@ -17,7 +17,7 @@ export default defineNuxtConfig({
   modules: ['@wagmi/vue/nuxt'],
   runtimeConfig: {
     public: {
-      projectId: process.env.NUXT_PROJECT_ID || 'YOUR_PROJECT_ID',
+      projectId: process.env.NUXT_PROJECT_ID || 'b56e18d47c72ab683b10814fe9495694' // localhost testing only,
     },
   },
 })
@@ -62,7 +62,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum, base } from '@reown/appkit/networks'
 
-export const projectId = process.env.NUXT_PROJECT_ID || 'YOUR_PROJECT_ID'
+export const projectId = process.env.NUXT_PROJECT_ID || 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 export const networks = [mainnet, arbitrum, base]
 
 export const wagmiAdapter = new WagmiAdapter({
@@ -128,7 +128,7 @@ const { caipNetwork } = useAppKitNetwork()
 
 ```bash
 # .env
-NUXT_PROJECT_ID=your_project_id_here
+NUXT_PROJECT_ID=b56e18d47c72ab683b10814fe9495694 # localhost testing only
 ```
 
 ## Ethers Variant (simpler — no plugins needed)

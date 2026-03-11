@@ -18,7 +18,7 @@ import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum, base } from '@reown/appkit/networks'
 import type { AppKitNetwork } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 
 const networks: [AppKitNetwork, ...AppKitNetwork[]] = [mainnet, arbitrum, base]
 

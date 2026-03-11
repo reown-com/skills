@@ -54,6 +54,19 @@ references/         # Per-framework + adapter reference docs
 | `bitcoin` | Bitcoin blockchain | `@reown/appkit-adapter-bitcoin` |
 | `multichain` | Combined wagmi + Solana | Multiple adapters |
 
+## Features support
+- Email Login
+- Social logins ( Google, X, Github, Discord, Apple, Facebook, Farcaster)
+- SIWX (Sign in with EVM, Solana or Bitcoin)
+- Pay with Exchange
+- Deposit with Exchange
+- Wallet Buttons (use it with `<appkit-wallet-button  />` or `useAppKitWallet`)
+- Headless (build your own modal, only for enterprise clients)
+
+## Project ID
+
+The examples use `b56e18d47c72ab683b10814fe9495694`, a public projectId for **localhost testing only**. For production, create your own at [dashboard.reown.com](https://dashboard.reown.com).
+
 ## Quick Start Pattern
 
 ### 1. Install Dependencies
@@ -69,7 +82,7 @@ npm install @reown/appkit @reown/appkit-adapter-wagmi wagmi viem @tanstack/react
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID' // Get from https://cloud.reown.com
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // Public projectId for localhost only — get your own at https://cloud.reown.com for production
 
 export const networks = [mainnet, arbitrum]
 
@@ -89,7 +102,7 @@ import { wagmiAdapter, networks } from './config'
 createAppKit({
   adapters: [wagmiAdapter],
   networks,
-  projectId: 'YOUR_PROJECT_ID',
+  projectId: 'b56e18d47c72ab683b10814fe9495694', // localhost testing only
   metadata: {
     name: 'My App',
     description: 'My App Description',
@@ -181,6 +194,52 @@ createAppKit({
   metadata,
 })
 ```
+const modal = createAppKit({
+  adapters: [wagmiAdapter],
+  projectId,
+  networks: [mainnet, arbitrum],
+  metadata,
+  features: {
+    email: true, // default to true
+    socials: [
+      "google",
+      "x",
+      "github",
+      "discord",
+      "apple",
+      "facebook",
+      "farcaster",
+    ],
+    emailShowWallets: true, // default to true
+  },
+  allWallets: "SHOW", // default to SHOW
+});
+
+## Social login and email setup
+You can delete or change the order for the socials.
+
+```
+const modal = createAppKit({
+  adapters: [wagmiAdapter],
+  projectId,
+  networks: [mainnet, arbitrum],
+  metadata,
+  features: {
+    email: true, // default to true
+    socials: [
+      "google",
+      "x",
+      "github",
+      "discord",
+      "apple",
+      "facebook",
+      "farcaster",
+    ],
+    emailShowWallets: true, // default to true
+  },
+  allWallets: "SHOW", // default to SHOW
+});
+```
 
 ## Framework-Specific Notes
 
@@ -205,9 +264,9 @@ createAppKit({
 Create `.env` or `.env.local`:
 
 ```
-VITE_PROJECT_ID=your_project_id_here
+VITE_PROJECT_ID=b56e18d47c72ab683b10814fe9495694 # localhost testing only
 # or for Next.js
-NEXT_PUBLIC_PROJECT_ID=your_project_id_here
+NEXT_PUBLIC_PROJECT_ID=b56e18d47c72ab683b10814fe9495694 # localhost testing only
 ```
 
 ## Running Examples
@@ -269,7 +328,7 @@ export default function App() {
 4. **Await `headers()` call** in Next.js App Router layouts
 5. **Import networks from `@reown/appkit/networks`** - not from wagmi or viem
 6. **Use the typed network array pattern**: `as [AppKitNetwork, ...AppKitNetwork[]]`
-7. **Never hardcode production projectIds** - always use environment variables
+7. **Never hardcode production projectIds** - always use environment variables. The projectId `b56e18d47c72ab683b10814fe9495694` is a public ID that only works on localhost — for production, get your own at dashboard.reown.com
 8. **All Reown packages should be in the same version** - use the same version for all Reown packages
 9. **Wagmi OR Ethers — never both** - Both register the EVM (`eip155`) namespace; using both causes conflicts
 
@@ -301,3 +360,4 @@ createAppKit({ adapters: [wagmiAdapter, ethersAdapter], ... }) // CONFLICT
 - [ ] For Wagmi: `WagmiProvider` and `QueryClientProvider` wrapping the app
 - [ ] Adapter matches target chain (don't use WagmiAdapter for Solana)
 - [ ] `createAppKit` called once at app initialization (not inside components)
+- [ ] Add your domain to dashboard.reown.com
