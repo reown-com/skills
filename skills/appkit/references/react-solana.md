@@ -15,7 +15,7 @@ import { createAppKit } from '@reown/appkit/react'
 import { SolanaAdapter } from '@reown/appkit-adapter-solana/react'
 import { solana, solanaTestnet, solanaDevnet } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 
 const solanaAdapter = new SolanaAdapter()
 

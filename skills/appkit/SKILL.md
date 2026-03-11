@@ -64,7 +64,7 @@ Jump to the right reference:
 
 ## Prerequisites
 
-1. **Project ID** — create a project at [dashboard.reown.com](https://dashboard.reown.com)
+1. **Project ID** — The examples use `b56e18d47c72ab683b10814fe9495694`, a public projectId for **localhost testing only**. For production, create your own project at [dashboard.reown.com](https://dashboard.reown.com)
 2. **Node 18+** and a modern bundler (Vite recommended)
 3. Choose an adapter based on your chain requirements
 
@@ -84,6 +84,8 @@ Every integration follows these steps:
 5. Add <appkit-button /> or use hooks/composables to open modal
         ↓
 6. Use hooks/composables for account, network, and provider access
+        ↓
+7. Add your domain at [dashboard.reown.com](https://dashboard.reown.com)
 ```
 
 ### Step 1 — Install packages
@@ -112,7 +114,7 @@ import { createAppKit } from '@reown/appkit/react' // or /vue or just @reown/app
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // Public projectId for localhost only
 const networks = [mainnet, arbitrum]
 
 const wagmiAdapter = new WagmiAdapter({
@@ -281,7 +283,7 @@ createAppKit({
 import { WagmiAdapter } from '@reown/appkit-adapter-wagmi'
 import { mainnet, arbitrum, base } from '@reown/appkit/networks'
 
-export const projectId = 'YOUR_PROJECT_ID'
+export const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 export const networks = [mainnet, arbitrum, base]
 export const wagmiAdapter = new WagmiAdapter({ networks, projectId })
 export const metadata = {
@@ -326,7 +328,7 @@ import { createAppKit } from '@reown/appkit/vue'
 import { EthersAdapter } from '@reown/appkit-adapter-ethers'
 import { mainnet, arbitrum } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 
 createAppKit({
   adapters: [new EthersAdapter()],

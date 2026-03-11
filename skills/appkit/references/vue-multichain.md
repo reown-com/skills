@@ -22,7 +22,7 @@ import {
   solana, solanaTestnet, solanaDevnet
 } from '@reown/appkit/networks'
 
-const projectId = 'YOUR_PROJECT_ID'
+const projectId = 'b56e18d47c72ab683b10814fe9495694' // localhost testing only
 const networks = [mainnet, arbitrum, base, solana, solanaTestnet, solanaDevnet]
 
 const wagmiAdapter = new WagmiAdapter({ networks, projectId })
